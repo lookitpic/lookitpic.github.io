@@ -1,1 +1,10 @@
-(() => {const langs=['ru','en','de','fr'];let lang='';try{lang=localStorage.getItem('gallerist-language')||'';}catch{}if(!langs.includes(lang))lang=(navigator.languages||[navigator.language]).map(x=>x.split('-')[0]).find(x=>langs.includes(x))||'en';location.replace('/'+lang+'/'+location.search+location.hash);})();
+(() => {
+  let language;
+  try { language = localStorage.getItem('gallerist-language'); } catch {}
+  if (language !== 'ru' && language !== 'en') {
+    const locales = [...(navigator.languages || []), navigator.language, navigator.systemLanguage];
+    try { locales.push(Intl.DateTimeFormat().resolvedOptions().locale); } catch {}
+    language = locales.some(tag => /^ru(?:[-_]|$)/i.test(tag || '')) ? 'ru' : 'en';
+  }
+  location.replace('/' + language + '/' + location.search + location.hash);
+})();

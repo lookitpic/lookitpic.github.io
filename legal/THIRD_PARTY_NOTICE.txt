@@ -1,4 +1,4 @@
-LookitPic 1.7.137 — сторонние компоненты / Third-party components
+LookitPic 1.8.16 — сторонние компоненты / Third-party components
 
 В ZIP входят Lookit.exe, README.txt, THIRD_PARTY_LICENSES.txt и это уведомление.
 Для запуска нужен Lookit.exe. При передаче программы сохраняйте лицензии
@@ -18,10 +18,10 @@ https://github.com/libjxl/libjxl/releases/tag/v0.12.0
 libheif 1.23.7 and libde265 1.1.3 are used under GNU LGPL v3.
 The accompanying licence file includes the GNU GPL and LGPL texts.
 Sources for these libraries, AOM and the build recipe are provided
-separately, free of charge, in LGPL_SOURCES.zip for this release:
-https://github.com/lookitpic/LookitPic/releases/download/v1.7.137/LGPL_SOURCES.zip
-Release page (licences, sources and application downloads):
-https://github.com/lookitpic/LookitPic/releases/tag/v1.7.137
+separately, free of charge, in the corresponding LGPL_SOURCES.zip archive:
+https://github.com/lookitpic/LookitPic/releases/download/v1.8.16/LGPL_SOURCES.zip
+Published releases (licences, sources and application downloads):
+https://github.com/lookitpic/LookitPic/releases
 
 These licences apply to their respective components; they do not
 automatically apply to all of the viewer's application code.

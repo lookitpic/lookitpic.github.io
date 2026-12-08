@@ -18,11 +18,9 @@
   const copy={
     ru:{success:'Спасибо! Ваше сообщение отправлено.',sending:'Отправляем…',error:'Не удалось отправить сообщение. Текст сохранён — попробуйте ещё раз.',limit:'Слишком много попыток. Подождите немного и попробуйте снова.'},
     en:{success:'Thank you! Your message has been sent.',sending:'Sending…',error:'Your message could not be sent. Your text is saved — please try again.',limit:'Too many attempts. Please wait a little and try again.'},
-    de:{success:'Vielen Dank! Ihre Nachricht wurde gesendet.',sending:'Wird gesendet…',error:'Die Nachricht konnte nicht gesendet werden. Ihr Text bleibt erhalten. Bitte versuchen Sie es erneut.',limit:'Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut.'},
-    fr:{success:'Merci ! Votre message a été envoyé.',sending:'Envoi en cours…',error:'Impossible d’envoyer le message. Votre texte est conservé. Veuillez réessayer.',limit:'Trop de tentatives. Patientez un peu avant de réessayer.'}
   }[document.documentElement.lang]||{success:'Thank you! Your message has been sent.',sending:'Sending…',error:'Unable to send. Please try again.',limit:'Please wait and try again.'};
   const siteKey='6Ldt0CkuAAAAAKbY1or47fqJCzMM9G1ntOr90LNr';
-  const captchaError={ru:'Не удалось выполнить проверку от спама. Попробуйте отправить ещё раз.',en:'The spam check could not be completed. Please try sending again.',de:'Die Spam-Prüfung konnte nicht abgeschlossen werden. Bitte erneut senden.',fr:'La vérification anti-spam a échoué. Veuillez réessayer.'};
+  const captchaError={ru:'Не удалось выполнить проверку от спама. Попробуйте отправить ещё раз.',en:'The spam check could not be completed. Please try sending again.'};
   let captchaScript;
   const captchaToken=()=>new Promise((resolve,reject)=>{
     let settled=false;

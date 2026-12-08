@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  const supported = ['ru','en','de','fr'];
+  const supported = ['ru','en'];
   const get = id => document.getElementById(id);
   const config = window.SITE_CONFIG || {};
   // The URL owns the language. Robots and direct visitors see the same HTML;
   // a stored preference must never replace a specifically requested language.
   let language = supported.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
   let background = 4, thumbnails = true, shadow = true, generation = 0;
-  const pickerWidths = {ru:256,en:198,de:226,fr:229};
+  const pickerWidths = {ru:256,en:198};
   const capture = name => `/assets/captures/${language}-${name}.webp${name==='background-settings'?'?v=184':''}`;
   const preload = src => new Promise((resolve,reject) => {const img = new Image();img.onload=resolve;img.onerror=reject;img.src=src;});
   function updateDonation() {
@@ -54,7 +54,7 @@
     // Text and search metadata are already rendered in the language HTML.
     document.querySelector('.look').setAttribute('aria-label',ui.viewer);
     document.querySelector('.footer>a').setAttribute('aria-label',ui.top);
-    document.querySelector('.header nav').setAttribute('aria-label',({ru:'Навигация',en:'Navigation',de:'Navigation',fr:'Navigation'})[language]);
+    document.querySelector('.header nav').setAttribute('aria-label',({ru:'Навигация',en:'Navigation'})[language]);
     [['background-settings-shot','background-settings','backgroundSettings'],['animation-settings-shot','settings','animationSettings']].forEach(([id,file,alt])=>{get(id).src=capture(file);get(id).alt=ui[alt];});
     translateExplorer();updateDonation();renderDemo();
   }
@@ -64,6 +64,7 @@
   const picker=get('language');
   for(const link of picker.querySelectorAll('a[hreflang]')){
     link.addEventListener('click',()=>{
+      link.search=location.search;
       link.hash=location.hash;
       try {localStorage.setItem('gallerist-language',link.hreflang);} catch (_) {}
     });
